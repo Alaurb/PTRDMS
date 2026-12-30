@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ripeness_demo.detectors import ColorShapeDetector, Detection, _merge_box_candidates, class_order_for
 from ripeness_demo.mapping import Pose, SpatialDetection, generate_demo_poses, project_detection
 from ripeness_demo.panorama import extract_cube_face, extract_side_views
-from ripeness_demo.report import HTML_TEMPLATE, OBSERVATION_MAP_TEMPLATE, _plant_columns
+from ripeness_demo.report import HTML_TEMPLATE, _plant_columns
 
 
 class CoreTests(unittest.TestCase):
@@ -98,7 +98,7 @@ class CoreTests(unittest.TestCase):
         self.assertIn("Estimated coordinates", HTML_TEMPLATE)
         self.assertIn("dashed guides group detections by inspection position", HTML_TEMPLATE)
         self.assertNotIn("Select a fruit or vine to review", HTML_TEMPLATE)
-        self.assertNotIn("Select a fruit circle or green anchor", OBSERVATION_MAP_TEMPLATE)
+        self.assertNotIn("Select a fruit circle or green anchor", HTML_TEMPLATE)
         self.assertNotIn("Green Gem observations", HTML_TEMPLATE)
         self.assertNotIn("Predictions are arranged as observations", HTML_TEMPLATE)
         self.assertNotIn("Drag to rotate", HTML_TEMPLATE)

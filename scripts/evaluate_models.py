@@ -11,7 +11,6 @@ from ultralytics import YOLO
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_ROOT = PROJECT_ROOT / "data"
-BENCHMARK_ROOT = PROJECT_ROOT / "benchmarks"
 
 
 def portable_path(path: str | Path) -> str:

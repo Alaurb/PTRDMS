@@ -46,6 +46,10 @@ in the recognition-results table below.
   [depth navigation](docs/depth_navigation.md) includes replay and ROS integration.
 
 - Six-face panorama reprojection and left/right crop-row inference.
+- Optional [multi-pitch row inspection](tools/panorama_layers/README.md) for
+  comparing level and tilted views from one panorama. This separate offline
+  tool flags possible repeated observations and conflicting predictions.
+  It uses image bearings and does not require a pose table or facility map.
 - Tomato detection and four-stage ripeness classification.
 - Image-matched pose import and spatial observation mapping.
 - Range-aware row filtering and cross-frame observation association.
@@ -174,6 +178,7 @@ facility map.
 ```powershell
 python scripts/verify_dataset.py
 python -m unittest discover -s tests -v
+python -m unittest discover -s tools/panorama_layers -v
 ```
 
 `verify_dataset.py` checks the SHA-256 manifest for the distributed model artifacts without loading model weights. The tests validate projection, inference interfaces, input provenance, and output handling.
@@ -185,6 +190,7 @@ app.py                     Desktop operation window
 demo.py                    Batch processing entry point
 models/                    Tomato detector and four-stage classifier
 ripeness_demo/             Projection, inference, mapping, evidence checks, reports
+tools/panorama_layers/     Multi-pitch views and within-frame overlap checks
 scripts/                   Data preparation, evaluation, and verification helpers
 docs/                      Interfaces, provenance, class mapping, and evaluations
 tests/                     Processing and desktop-command tests
