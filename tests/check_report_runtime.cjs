@@ -25,5 +25,7 @@ if(q.x!==c.x||q.y!==c.y||q.z!==c.z)throw Error('Coordinate view altered recorded
 draw();
 `;
 vm.runInContext(check,sandbox);
-assert(nodes.get('h1').textContent.includes('Four-stage') || nodes.get('h1').textContent.includes('Green Gem'));
-console.log('Report runtime OK: stable filtering, preserved coordinates, metadata title');
+assert.equal(nodes.get('h1').textContent, 'PTRDMS');
+assert(vm.runInContext('Object.keys(colors).every(key => document.querySelector("#legend").innerHTML.includes(labels[key]))', sandbox),
+  'Missing maturity label in the current report legend');
+console.log('Report runtime OK: stable filtering, preserved coordinates, title and maturity legend');

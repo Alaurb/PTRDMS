@@ -382,7 +382,6 @@ class TwoStageYoloDetector:
                                    decision="rejected_other" if raw_name == "other" else "accepted"))
             if canonical is None or raw_name == "other":
                 continue
-            classifier_confidence = float(classification.probs.top1conf)
             combined_confidence = float(np.sqrt(detector_confidence * classifier_confidence))
             detections.append(
                 Detection(canonical, combined_confidence, (x1, y1, x2, y2), self.name,

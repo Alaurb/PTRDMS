@@ -28,7 +28,7 @@ def record_for(relative_path: str) -> dict[str, object]:
 
 def main(paths: list[str]) -> None:
     records = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    refreshed = {record["path"]: record_for(record["path"]) for record in (record_for(item) for item in paths)}
+    refreshed = {record["path"]: record for record in map(record_for, paths)}
     output = [refreshed.pop(record["path"], record) for record in records]
     output.extend(refreshed[key] for key in sorted(refreshed))
     MANIFEST.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8", newline="\n")

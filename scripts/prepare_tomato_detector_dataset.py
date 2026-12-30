@@ -13,7 +13,6 @@ import argparse
 import csv
 import random
 import re
-import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
 

@@ -12,7 +12,6 @@ import csv
 import hashlib
 import json
 import re
-import shutil
 from collections import Counter
 from pathlib import Path
 from urllib.request import Request, urlopen
